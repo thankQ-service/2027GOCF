@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GOCF 2027 참가 신청 관리자 페이지.">
+  <title>GOCF 2027 관리자</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">GOCF 2027</p>
+      <h1>관리자 페이지</h1>
+      <p class="lead">신청 목록을 확인하고 상태를 관리합니다.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card warning" aria-labelledby="security-title">
+      <h2 id="security-title">보안 안내 — 꼭 읽어 주세요</h2>
+      <p><strong>이 페이지의 비밀번호는 진짜 보안이 아닙니다.</strong> 비밀번호는 이 브라우저의 localStorage에만 저장되고, 페이지는 정적 사이트라서 누구나 코드를 열어 우회할 수 있습니다. 신청자 개인정보가 담긴 목록을 이 방식만으로 인터넷에 공개해서는 안 됩니다.</p>
+      <p>실제 운영에서는 반드시 백엔드 인증(로그인, 권한 관리, HTTPS API)을 사용하세요. 자세한 내용은 README.md의 “보안 주의사항”을 참고하세요.</p>
+    </section>
+
+    <section class="card" id="gate" aria-labelledby="gate-title">
+      <h2 id="gate-title">관리자 비밀번호</h2>
+      <p id="gate-help">처음 사용할 때는 관리용 비밀번호를 정해 주세요. 이 비밀번호는 이 브라우저에만 저장됩니다.</p>
+      <form id="gate-form">
+        <div class="field">
+          <label for="admin-password">비밀번호</label>
+          <input type="password" id="admin-password" required minlength="8" maxlength="64"
+                 autocomplete="current-password" placeholder="8자 이상">
+          <p class="error" id="gate-error" hidden></p>
+        </div>
+        <button type="submit" class="btn-primary" id="gate-btn">입장하기</button>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+      <div class="stats" id="stats" aria-label="신청 통계"></div>
+
+      <section class="card">
+        <h2>신청 목록</h2>
+        <div class="toolbar">
+          <input type="search" id="search" placeholder="이름, 이메일, 소속, 동기 검색" aria-label="신청 검색">
+          <select id="filter-type" aria-label="참가 유형 필터">
+            <option value="">유형: 전체</option>
+            <option value="일반 참가">일반 참가</option>
+            <option value="발표자">발표자</option>
+            <option value="봉사자">봉사자</option>
+            <option value="기타">기타</option>
+            <option value="(미선택)">(미선택)</option>
+          </select>
+          <select id="filter-status" aria-label="상태 필터">
+            <option value="">상태: 전체</option>
+            <option value="접수">접수</option>
+            <option value="검토중">검토중</option>
+            <option value="승인">승인</option>
+            <option value="거절">거절</option>
+          </select>
+          <button type="button" id="export-csv" class="btn-secondary">CSV 내보내기</button>
+        </div>
+        <p class="hint" id="count-text"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>접수번호</th><th>이름</th><th>이메일</th><th>유형</th><th>상태</th><th>접수일</th><th>관리</th></tr>
+            </thead>
+            <tbody id="list-body"></tbody>
+          </table>
+        </div>
+        <p class="hint">주의: 이 목록은 이 브라우저의 localStorage에만 있습니다. 다른 컴퓨터나 브라우저에서는 보이지 않습니다. 백엔드를 연결하면 서버 목록으로 바꿀 수 있습니다.</p>
+        <p><a href="index.html">신청 페이지로 돌아가기</a></p>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <h2 id="detail-title">신청 상세</h2>
+    <div id="detail-body"></div>
+    <p>
+      <label for="detail-status">상태 변경</label>
+      <select id="detail-status">
+        <option value="접수">접수</option>
+        <option value="검토중">검토중</option>
+        <option value="승인">승인</option>
+        <option value="거절">거절</option>
+      </select>
+    </p>
+    <div class="toolbar">
+      <button type="button" id="detail-save" class="btn-primary">저장</button>
+      <button type="button" id="detail-delete" class="btn-secondary">삭제</button>
+      <button type="button" id="detail-close" class="btn-secondary">닫기</button>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <div class="container"><p>GOCF 2027 · 관리자 페이지</p></div>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+</html>

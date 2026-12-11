@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GOCF 2027 참가 신청서. 이름, 이메일, 참가 동기를 입력해 신청하세요.">
+  <title>GOCF 2027 참가 신청</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">GOCF 2027</p>
+      <h1>참가 신청</h1>
+      <p class="lead">GOCF 2027에 참가하고 싶으신가요? 아래 양식을 작성해 주세요. <strong>*</strong> 표시는 필수 항목입니다.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">신청서 작성</h2>
+      <p class="hint">신청이 접수되면 접수번호가 화면에 표시됩니다. 접수번호를 꼭 메모해 두세요.</p>
+
+      <form id="apply-form" novalidate>
+        <div class="field">
+          <label for="name">이름 <span aria-hidden="true">*</span></label>
+          <input type="text" id="name" name="name" required maxlength="50"
+                 autocomplete="name" placeholder="예: 전형민"
+                 aria-describedby="name-error">
+          <p class="error" id="name-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">이메일 <span aria-hidden="true">*</span></label>
+          <input type="email" id="email" name="email" required maxlength="100"
+                 autocomplete="email" inputmode="email" placeholder="예: hello@example.com"
+                 aria-describedby="email-error email-help">
+          <p class="help" id="email-help">접수 확인과 행사 안내를 보내는 데 사용합니다.</p>
+          <p class="error" id="email-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="phone">연락처 <span class="optional">(선택)</span></label>
+          <input type="tel" id="phone" name="phone" maxlength="20"
+                 autocomplete="tel" inputmode="tel" placeholder="예: 010-1234-5678"
+                 aria-describedby="phone-error">
+          <p class="error" id="phone-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="affiliation">소속 <span class="optional">(선택)</span></label>
+          <input type="text" id="affiliation" name="affiliation" maxlength="100"
+                 autocomplete="organization" placeholder="예: 학교 / 회사 / 단체명"
+                 aria-describedby="affiliation-error">
+          <p class="error" id="affiliation-error" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="type">참가 유형 <span class="optional">(선택)</span></label>
+          <select id="type" name="type">
+            <option value="">선택해 주세요</option>
+            <option value="일반 참가">일반 참가</option>
+            <option value="발표자">발표자</option>
+            <option value="봉사자">봉사자</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="description">참가하고 싶은 이유 <span aria-hidden="true">*</span></label>
+          <textarea id="description" name="description" rows="5" required
+                    maxlength="1000" minlength="10"
+                    placeholder="GOCF 2027에 참가하고 싶은 이유를 10자 이상 적어 주세요."
+                    aria-describedby="description-error description-count"></textarea>
+          <p class="help"><span id="description-count">0</span>/1000자</p>
+          <p class="error" id="description-error" hidden></p>
+        </div>
+
+        <fieldset class="consent">
+          <legend>개인정보 수집·이용 동의 <span aria-hidden="true">*</span></legend>
+          <p>수집 항목: 이름, 이메일, 연락처(선택), 소속(선택), 참가 유형, 참가 동기<br>
+          이용 목적: 참가 신청 접수, 본인 확인, 행사 안내 연락<br>
+          보유 기간: 행사 종료 후 30일 이내 파기 (법령에 따라 보관해야 하는 경우는 제외)<br>
+          동의하지 않으면 신청할 수 없습니다. 자세한 내용은 행사 운영자에게 문의해 주세요.</p>
+          <label class="checkbox-label">
+            <input type="checkbox" id="consent" name="consent" required>
+            위 내용을 읽고 개인정보 수집·이용에 동의합니다.
+          </label>
+          <p class="error" id="consent-error" hidden></p>
+        </fieldset>
+
+        <p class="error form-error" id="form-error" role="alert" hidden></p>
+
+        <button type="submit" id="submit-btn" class="btn-primary">신청하기</button>
+        <p class="hint">제출 버튼을 두 번 눌러도 중복으로 접수되지 않습니다.</p>
+      </form>
+
+      <div id="success" class="success" hidden tabindex="-1">
+        <h2>신청이 접수되었습니다.</h2>
+        <p>접수번호: <strong id="receipt-number"></strong></p>
+        <p>이름: <span id="success-name"></span></p>
+        <p>이메일: <span id="success-email"></span></p>
+        <p class="hint">접수번호를 메모해 두세요. 문의할 때 필요합니다. 백엔드가 연결되지 않은 경우, 이 신청은 이 브라우저의 대기열에만 저장됩니다. 운영자는 README의 백엔드 연결 방법을 참고해 주세요.</p>
+        <button type="button" id="apply-again" class="btn-secondary">새로 신청하기</button>
+      </div>
+    </section>
+
+    <section class="card note">
+      <h2>신청 전에 알아두세요</h2>
+      <ul>
+        <li>이 페이지는 정적 사이트입니다. 백엔드를 연결하기 전에는 신청이 서버로 바로 전송되지 않습니다.</li>
+        <li>스팸 방지를 위해 같은 브라우저에서 짧은 시간에 반복 제출하면 잠시 막힐 수 있습니다.</li>
+        <li>문의는 행사 운영자에게 이메일로 보내 주세요.</li>
+      </ul>
+      <p><a href="admin.html">관리자 페이지로 이동</a> (신청 목록 확인용)</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><p>GOCF 2027 · 참가 신청</p></div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
